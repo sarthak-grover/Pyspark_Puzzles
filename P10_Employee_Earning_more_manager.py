@@ -1,5 +1,4 @@
 %python
-
 data = [
     (1, "Joe", 70000, 3),
     (2, "Henry", 80000, 4),
@@ -11,14 +10,9 @@ columns = ["id", "name", "salary", "managerId"]
 
 employee_df = spark.createDataFrame(data, columns)
 
-employee_df.show()
+emp = employee_df.alias("emp")
+mgr = employee_df.alias("mgr")
 
-employee_df.join( employee_df, (df1.column1 == df2.column1), "inner" )
+new = emp.join( mgr, (emp.managerid == mgr.id), "inner" ).filter(col("emp.salary") > col("mgr.salary")).select("emp.name")
 
-employee_df.join(
-    department_df,
-    (employee_df.dept_id == department_df.dept_id) |
-    (employee_df.location == department_df.location),
-    "inner"
-).show()
-
+new.show()
