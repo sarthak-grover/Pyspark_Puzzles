@@ -1,4 +1,4 @@
---The Scenario: Your e-commerce store is adjusting for inflation. You need to create a brand new column called New_Price where every item's price is increased by 10%.
+#The Scenario: Your e-commerce store is adjusting for inflation. You need to create a brand new column called New_Price where every item's price is increased by 10%.
 
 
 %python
