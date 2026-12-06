@@ -1,5 +1,10 @@
 %python
 
+from pyspark.sql import *
+from pyspark.sql.functions import *
+from pyspark.sql.window import Window
+
+
 employee_data = [
     (1, "Joe", 70000, 1),
     (2, "Jim", 90000, 1),
@@ -21,3 +26,17 @@ department_df = spark.createDataFrame(department_data, department_columns)
 
 employee_df.show()
 department_df.show()
+
+emp = employee_df.alias("emp")
+mgr = employee_df.alias("mgr")
+
+
+
+
+win_ordered = Window.partitionBy('departmentId').orderBy(desc("salary"))
+
+
+d = employee_df.join( department_df, (employee_df.departmentId == department_df.id), "inner" ).withColumn("rnk", dense_rank().over(win_ordered)).filter(col('rnk')==1)
+
+d.show()
+
